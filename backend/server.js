@@ -38,15 +38,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests without an origin (curl, server-to-server, etc.)
-      if (!origin) {
-        return callback(null, true);
-      }
-
-      if (
-        allowedOrigins.includes(origin) ||
-        process.env.NODE_ENV !== 'production'
-      ) {
+      if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
@@ -109,7 +101,6 @@ const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
-    // Connect to MongoDB first
     await connectDB();
 
     // Auto-seed if database has no users
@@ -131,12 +122,11 @@ async function startServer() {
       console.warn('[Startup] Auto-seed check failed:', err.message);
     }
 
-    // Start server only once
     app.listen(PORT, () => {
       console.log('===============================================');
       console.log(`QuizMaster Backend running on port ${PORT}`);
       console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-      console.log(`Health Check: /api/health`);
+      console.log('Health Check: /api/health');
       console.log('===============================================');
     });
   } catch (error) {
@@ -145,7 +135,7 @@ async function startServer() {
   }
 }
 
-// Start only when this file is executed directly
+// Start only when executed directly
 if (require.main === module) {
   startServer();
 }
