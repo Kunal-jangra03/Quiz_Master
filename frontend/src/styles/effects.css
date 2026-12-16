@@ -1,0 +1,46 @@
+/* Reusable translucent surfaces */
+.glass-panel {
+  background: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(226 232 240 / 0.8);
+}
+
+.dark .glass-panel,
+.dark-glass-panel {
+  background: rgb(17 24 39 / 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(55 65 81 / 0.7);
+}
+
+/* Consistent keyboard focus for controls */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--app-focus);
+}
+
+
+/* Recharts styling lives here rather than in page component props. */
+.quiz-chart-grid {
+  stroke: var(--chart-grid);
+}
+
+.quiz-chart-tick {
+  fill: var(--chart-text);
+  font-size: 11px;
+}
+
+.quiz-chart-tooltip .recharts-default-tooltip {
+  background-color: var(--chart-tooltip-bg) !important;
+  border: 1px solid var(--chart-tooltip-border) !important;
+  border-radius: 12px;
+  color: var(--chart-tooltip-text);
+  box-shadow: 0 12px 28px rgb(2 6 23 / 0.12);
+}
+
+.quiz-chart-tooltip .recharts-tooltip-label,
+.quiz-chart-tooltip .recharts-tooltip-item {
+  color: var(--chart-tooltip-text) !important;
+}
